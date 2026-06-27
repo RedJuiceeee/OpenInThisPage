@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stay in Current Tab 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Stay in Current Tab</h1>
+        <label class="toggle">
+          <input id="enabled" type="checkbox">
+          <span>启用扩展</span>
+        </label>
+      </header>
+
+      <section class="panel">
+        <label for="whitelist">白名单</label>
+        <textarea id="whitelist" spellcheck="false" placeholder="example.com&#10;*.example.org&#10;https://news.example.com/path"></textarea>
+      </section>
+
+      <section class="panel">
+        <label for="blacklist">黑名单</label>
+        <textarea id="blacklist" spellcheck="false" placeholder="bank.example.com&#10;/^https:\/\/internal\.example\.com\//"></textarea>
+      </section>
+
+      <section class="notes">
+        <p>黑名单优先。白名单为空时，扩展会在所有可访问网站生效；白名单不为空时，只对白名单站点生效。</p>
+        <p>每行一个规则，支持域名、通配符、带协议 URL、路径前缀，以及 JavaScript 正则格式。</p>
+      </section>
+
+      <footer>
+        <button id="save" type="button">保存</button>
+        <button id="reset" type="button">恢复默认</button>
+        <span id="status" role="status"></span>
+      </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
